@@ -1,68 +1,21 @@
-# Performance
+# Performance and Observability
 
-ClubLadders is deployed as a production web application with a Next.js frontend, FastAPI backend, PostgreSQL database, and Redis-backed caching/session infrastructure.
+ClubLadders uses a Next.js frontend, FastAPI backend, PostgreSQL, and Redis. This page separates reported measurements from implemented instrumentation.
 
-## Production Web Performance
+## Historical Frontend Measurements
 
-Initial production analytics showed:
+The earlier case study recorded a desktop Real Experience Score of 99, LCP of 1.92 seconds, INP of 64 milliseconds, and CLS of 0 during its first tracked week. The exact reporting window and sample size are not established here. These are historical observations, not current benchmarks or evidence of improvement from the newer features.
 
-* 67 visitors
-* 1,441 page views
-* 99 desktop Real Experience Score
-* 1.92s Largest Contentful Paint
-* 64ms Interaction to Next Paint
-* 0 Cumulative Layout Shift
+## Assistant Observability
 
-These numbers were measured during the first tracked week after launch while preparing for the August 2026 club pilot rollout.
+The development handoff describes request measurements including a UUID correlation ID, timestamp, tool names, retrieval distances, model/tool call counts, token use, latency, and success/failure information. Admin views support investigation and filtering, with 14-day request-log retention.
 
-## Frontend Performance Goals
+Ordinary request logs exclude question/answer text and user identity. Conversation history is stored separately. Local evaluation artifacts may contain answers for manual scoring and therefore have different data contents.
 
-The frontend is designed to keep common user flows fast:
+## Operational Tradeoffs
 
-* landing page load
-* login flow
-* club dashboard navigation
-* leaderboard viewing
-* match recording
-* tournament navigation
+Tournament spectator views poll every 12 seconds; organizer boards poll every 10 seconds and refresh immediately after local mutations. This provides periodic updates without claiming WebSocket or SSE delivery.
 
-## Backend Performance Goals
+Assistant call limits, bounded retrieval context, history windows, and usage quotas constrain work per interaction. They do not establish a fixed total token budget or a measured reduction in cost or latency. MCP documentation-search fallback budgets are independent, rather than one strict universal spend cap.
 
-The backend is designed around:
-
-* fast authentication checks
-* efficient club and membership queries
-* consistent match submission
-* reliable leaderboard updates
-* safe transaction handling
-* low-latency API responses
-
-## Redis Usage
-
-Redis is used for caching/session-related infrastructure to reduce unnecessary database load and improve request performance.
-
-## Areas Measured
-
-Current or planned performance metrics include:
-
-* page views
-* visitors
-* bounce rate
-* frontend loading metrics
-* API latency
-* database query latency
-* error rate
-* cache hit rate
-* match submission time
-* leaderboard query time
-
-## Future Improvements
-
-Planned performance improvements:
-
-* Add backend API p95 and p99 latency tracking
-* Add structured product analytics events
-* Add query indexes for leaderboard and match-history queries
-* Add Redis cache metrics
-* Add uptime and error-rate monitoring
-* Add load testing for common authenticated user flows
+No measured backend latency improvement, infrastructure savings, model accuracy improvement, or load-test result was supplied for these changes. The logistic-regression training code reports ROC-AUC and log loss, but no achieved values are claimed here.

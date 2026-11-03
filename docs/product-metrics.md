@@ -1,72 +1,23 @@
 # Product Metrics
 
-ClubLadders is preparing for an August 2026 pilot rollout with 4 committed clubs.
+## Confirmed Counting Definition
 
-## Current Traction
+On November 3, 2026, the creator confirmed **200 players whose games have been recorded**. Clubs can record games for named players without requiring login accounts. This figure is not a count of registered users, active users, customers, or paying users. Its measurement date remains unconfirmed.
 
-* 4 clubs committed to pilot starting August 2026
-* 67 visitors in the first measured week
-* 1,441 page views in the first measured week
-* Live production site available at clubladders.com
+## Historical Figures Awaiting Confirmation
 
-## Why These Metrics Matter
+The development handoff also supplied 447 recorded matches and 20 clubs created. Their measurement date and counting definitions have not been reconfirmed, so they are not presented as current headline outcomes. Clubs created does not establish active or paying clubs, and none of these figures establishes first-month adoption.
 
-The strongest product metrics to track are:
+Earlier pilot commitments have been removed from the case study. The previous version also recorded 67 visitors and 1,441 page views during a first measured week; its exact reporting window and analytics definitions are not established here.
 
-* clubs created
-* registered users
-* players added
-* invite links generated
-* invite links redeemed
-* matches recorded
-* tournaments created
-* leaderboard views
-* returning users
-* weekly active clubs
+## Metrics to Track
 
-## Product Funnel
+Useful measures distinguish product activity from account creation:
 
-The main product funnel is:
+- Players with recorded games versus registered accounts
+- Clubs created versus weekly active clubs
+- Matches recorded and tournaments completed within a defined period
+- Invite redemption and player-profile claiming
+- Retention after the first recorded match
 
-```text
-Landing page visit
-→ Sign in
-→ Club created or joined
-→ Invite link generated
-→ Members join
-→ Match recorded
-→ Leaderboard viewed
-→ Tournament created
-```
-
-## Planned Analytics Events
-
-The app should track events such as:
-
-* user_signed_in
-* club_created
-* invite_link_created
-* invite_link_joined
-* member_added
-* match_submitted
-* leaderboard_viewed
-* tournament_created
-* player_claimed
-* rating_history_viewed
-
-
-## Current Limitation
-
-The clubs have committed to pilot the platform, but active club usage is expected to begin in August 2026. Until then, public claims should use wording like “committed to pilot” instead of “used by” or “serving.”
-
-## Future Improvements
-
-Planned product metric improvements:
-
-* Track weekly active users
-* Track weekly active clubs
-* Track invite-link conversion rate
-* Track match-submission volume
-* Track tournament creation volume
-* Track retention after first club join
-* Track returning leaderboard viewers
+These are measurement recommendations, not implemented analytics or demonstrated outcomes. No new production analytics were queried for this update.

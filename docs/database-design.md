@@ -134,13 +134,22 @@ This is important because ClubLadders has grown from basic club/match tracking i
 
 Using migrations makes database changes versioned, repeatable, and safer to deploy.
 
-## Future Improvements
+## Tournament State and Transactions
 
-Potential future database improvements include:
+Tournament setup can change until first play, including after fixtures are built. Rebuilding fixtures is atomic. A permanent first-play cutoff prevents later court or result changes from reopening initial setup. Result corrections recalculate affected downstream fixtures and ratings; finalized tournaments support controlled reopening for result edits.
 
-* analytics event tracking
-* stricter tournament state constraints
-* archived seasons
-* audit logs for match edits or deletions
-* background jobs for heavier analytics
-* more detailed query performance monitoring
+Court assignment prevents overlapping participants, including doubles partners. Concurrency handling distinguishes stale submissions for the same match from valid edits to different matches. These are correctness controls, not evidence of unlimited concurrency or measured throughput.
+
+MCP tournament creation reuses backend draft and roster helpers. Creating a draft and adding its initial participants use one database transaction. MCP roster additions remain draft-only.
+
+## Separate Rating Systems
+
+Individual player Elo within a club, general club challenge ratings, and squad-season club challenge ratings are separate concepts. Club challenges do not change individual player Elo. A squad-season reset returns squad ratings to 1000 and resets squad wins, losses, and draws while leaving general club ratings and individual Elo separate.
+
+## Assistant and Authorization Data
+
+PostgreSQL/pgvector stores documentation embeddings. Conversation and message records store completed assistant exchanges, with a bounded follow-up window and inactivity expiration. Operational request logs store metadata separately from conversation text.
+
+MCP authorization binds grants to authenticated accounts and scopes. Authorization codes and bearer tokens are stored as hashes, with expiration and revocation checked on requests. Redis supports usage controls and restricted reviewer challenges; only keyed hashes of reviewer codes are stored.
+
+These additions are described from the creator's November 3, 2026 handoff; the private schema was not independently inspected for this update.

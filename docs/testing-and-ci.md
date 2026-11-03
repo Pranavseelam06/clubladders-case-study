@@ -1,64 +1,17 @@
 # Testing and CI
 
-ClubLadders uses pytest and GitHub Actions CI to validate backend workflows against PostgreSQL 16 and Alembic migrations.
+ClubLadders uses pytest, GitHub Actions, and migration-backed PostgreSQL integration tests. The private application source is separate from this documentation repository.
 
-## Testing Goals
+## Workflow Coverage
 
-The test suite is designed to catch issues in core product flows, including:
+Core checks exercise authentication, club membership, match submission, Elo updates, player claiming, and migrations. Tournament correctness adds setup cutoffs, result corrections, qualification, court conflicts, and concurrent edits. Shared backend rules also support the MCP tools.
 
-* authentication/session behavior
-* club creation
-* club membership
-* invite-link onboarding
-* match submission
-* Elo rating updates
-* unclaimed-player claiming
-* database migrations
+The editable assistant evaluation suite records expected documents, expected tools, answerability, and security sensitivity. Automated checks cover tool selection, retrieval inclusion, call limits, and response structure. Groundedness and usefulness still require review.
 
-## Integration Testing
+## Historical Implementation Evidence
 
-Integration tests are especially important because ClubLadders depends heavily on database-backed workflows.
+The November 3, 2026 handoff reports 84 focused local tests passing across reviewer login, MCP authentication, tournament tools, club-player tools, and quotas. TypeScript checking also passed.
 
-Important flows include:
+This was a historical focused run, not a fresh full-suite run. Reviewer tests used isolated SQLite, mock email delivery, and a Redis contract fake. They did not verify a live mailbox, real Redis, production reviewer provisioning, or public approval.
 
-1. A user joins or creates a club.
-2. A club owner adds members.
-3. A match is submitted.
-4. Elo ratings update.
-5. The leaderboard reflects the updated ratings.
-6. An unclaimed player later creates an account and claims their history.
-
-## CI Pipeline
-
-GitHub Actions is used to run automated checks.
-
-The CI workflow validates:
-
-* backend tests
-* PostgreSQL 16 compatibility
-* Alembic migration behavior
-* database-backed application logic
-
-## Why This Matters
-
-For a product like ClubLadders, small database bugs can create serious user-facing issues:
-
-* wrong leaderboard rankings
-* duplicate match records
-* lost player history
-* invalid club membership state
-* broken tournament state
-
-Testing helps protect the most important product workflows before deployment.
-
-## Future Improvements
-
-Planned testing improvements:
-
-* Add more tests for tournament workflows
-* Add tests for invite-link expiration and regeneration
-* Add tests for race conditions in match submission
-* Add frontend smoke tests
-* Add test coverage reporting
-* Add load tests for authenticated API routes
-
+Full backend integration tests require a dedicated PostgreSQL/pgvector test database. Test totals are development evidence, not usage metrics or independent security certification. The application tests were not rerun in this case-study-only repository.
